@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tarjeta Interactiva</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <main class="app">
+    
+    <section class="panel">
+      <h2>Configura tu tarjeta</h2>
+      <form id="controls">
+        <div class="field">
+          <label for="title">Título</label>
+          <input type="text" id="title" placeholder="Ej: Feliz Cumple" />
+        </div>
+
+        <div class="field">
+          <label for="desc">Descripción</label>
+          <textarea id="desc" placeholder="Escribe un mensaje breve"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="image">Imagen (opcional)</label>
+          <input type="file" id="image" accept="image/*" />
+          <span class="hint">Se mostrará recortada para encajar en la tarjeta.</span>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="bg">Color de fondo</label>
+            <input type="color" id="bg" value="#ffffff" />
+          </div>
+          <div class="field">
+            <label for="fg">Color del texto</label>
+            <input type="color" id="fg" value="#0f172a" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="font">Fuente</label>
+          <select id="font">
+            <option value="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial">Sistema</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value='"Courier New", monospace'>Courier New</option>
+            <option value='"Trebuchet MS", Helvetica, Arial, sans-serif'>Trebuchet</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="download" class="btn-primary">Descargar tarjeta (PNG)</button>
+          <button type="reset" class="btn-ghost">Restablecer</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel canvas-zone">
+      <article
+        class="card"
+        id="card"
+        style="background:#ffffff;color:#0f172a;font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;"
+      >
+        <h3 class="card__title" id="card-title">Título de la tarjeta</h3>
+        <img id="card-img" class="card__img" alt="Imagen de la tarjeta" />
+        <p class="card__desc" id="card-desc">
+          Aquí va la descripción o mensaje que quieras mostrar en la tarjeta.
+          ¡Personalízalo!
+        </p>
+      </article>
+    </section>
+  </main>
+  <script src="funcion.js"></script>
+</body>
+</html>
